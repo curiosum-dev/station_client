@@ -1,0 +1,5 @@
+.theia/
+.vscode/
+.build/
+
+config.h

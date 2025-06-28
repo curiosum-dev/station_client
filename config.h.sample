@@ -1,0 +1,4 @@
+#define WIFI_SSID "your_ssid"
+#define WIFI_PASSWORD "your_password"
+#define HOSTNAME "station_server"
+#define PORT "4000"
