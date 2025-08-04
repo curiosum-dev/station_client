@@ -319,7 +319,6 @@ void setup()
   #ifdef DEBUG_MSGS
     Serial.begin(115200);
   #endif
-  DEBUG_PRINTLN("Starting Inkplate JSON Touch REV-3...");
 
   // Reduce CPU frequency for power savings (default is usually 240MHz)
   setCpuFrequencyMhz(80); // This alone can save 30-50% power
@@ -389,8 +388,6 @@ void loop()
   // Wait for touch inside any region or refresh timeout
   DEBUG_PRINTF("Waiting for touch or refresh timeout (%u ms)...\n", refreshInterval);
 
-  uint32_t lastTouchedAt = 0;
-
   while (true) {
     uint32_t currentTime = millis();
     uint32_t elapsedTimeOnCurrentPage = currentTime - pageLoadTime;
@@ -412,8 +409,6 @@ void loop()
       return; // restart loop()
     } else {
       DEBUG_PRINTLN("Woke up by touch");
-
-      lastTouchedAt = currentTime;
 
       display.frontlight(true);
       display.setFrontlight(10);
