@@ -96,6 +96,7 @@ void wifiConnect()
 {
   if (WiFi.status() == WL_CONNECTED) return;
 
+  WiFi.persistent(false); // Don't write credentials to NVS flash on every connect
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
@@ -263,11 +264,13 @@ void drawPicture(const char* picPath)
     return;
   }
 
+  display.wakePeripheral(INKPLATE_FUEL_GAUGE);
   display.setTextSize(2);
   display.setCursor(425, 0);
   display.printf("Battery: %d%% \n", display.battery.soc());
   display.setCursor(425, 15);
   display.printf("Power: %d mAh \n", display.battery.power());
+  display.sleepPeripheral(INKPLATE_FUEL_GAUGE);
 
   if (firstRefresh) {
     display.display();
@@ -358,6 +361,8 @@ void setup()
   } else {
     DEBUG_PRINTLN("BQ27441 initialization failed! \n");
   }
+
+  display.sleepPeripheral(INKPLATE_FUEL_GAUGE);
 
   PRINT_HEAP_INFO("setup end");
 }
