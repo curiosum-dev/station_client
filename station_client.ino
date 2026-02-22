@@ -43,6 +43,8 @@ constexpr gpio_num_t TOUCH_INT = GPIO_NUM_36;
 constexpr uint8_t WAKED_UP_BY_TOUCH = 1;
 constexpr uint8_t WAKED_UP_BY_TIMER = 2;
 
+#define DEBUG_MSGS
+
 #ifdef DEBUG_MSGS
   #define PRINT_HEAP_INFO(context) printHeapInfo(context)
   #define DEBUG_PRINTLN(x) Serial.println(x)
@@ -216,7 +218,7 @@ bool loadPage(const char* path, char* picturePathOut, size_t picturePathSize, ui
         regions[regionCount].y1 = endArray[1].as<int16_t>();
 
         if (safeStrCopy(regions[regionCount].url, regionUrl, sizeof(regions[regionCount].url))) {
-          DEBUG_PRINTF("Region %u: (%d,%d)–(%d,%d) → %s\n", regionCount,
+          DEBUG_PRINTF("  * Region %u: (%d,%d)–(%d,%d) → %s\n", regionCount,
                        regions[regionCount].x0, regions[regionCount].y0,
                        regions[regionCount].x1, regions[regionCount].y1,
                        regions[regionCount].url);
@@ -230,7 +232,7 @@ bool loadPage(const char* path, char* picturePathOut, size_t picturePathSize, ui
     }
   }
 
-  PRINT_HEAP_INFO("loadPage end");
+  // PRINT_HEAP_INFO("loadPage end");
   return true;
 }
 
@@ -321,7 +323,7 @@ void setup()
   #endif
 
   // Reduce CPU frequency for power savings (default is usually 240MHz)
-  setCpuFrequencyMhz(80); // This alone can save 30-50% power
+  setCpuFrequencyMhz(240); // This alone can save 30-50% power
 
   PRINT_HEAP_INFO("setup start");
 
@@ -410,15 +412,31 @@ void loop()
     } else {
       DEBUG_PRINTLN("Woke up by touch");
 
-      display.frontlight(true);
-      display.setFrontlight(10);
+      delay(50);
 
-      uint8_t n;
+      uint8_t n, m, o, p, q;
       uint16_t x[2], y[2];
+      uint16_t xx[2], yy[2];
+      uint16_t xxx[2], yyy[2];
+      uint16_t xxxx[2], yyyy[2];
+      uint16_t xxxxx[2], yyyyy[2];
       n = display.tsGetData(x, y);
+      m = display.tsGetData(xx, yy);
+      o = display.tsGetData(xxx, yyy);
+      p = display.tsGetData(xxxx, yyyy);
+      q = display.tsGetData(xxxxx, yyyyy);
+
+      DEBUG_PRINTF("Touched: [%d] %d %d \n", n, x[0], y[0]);
+      DEBUG_PRINTF("Second readout: [%d] %d %d \n", m, xx[0], yy[0]);
+      DEBUG_PRINTF("Third readout: [%d] %d %d \n", o, xxx[0], yyy[0]);
+      DEBUG_PRINTF("Fourth readout: [%d] %d %d \n", p, xxxx[0], yyyy[0]);
+      DEBUG_PRINTF("Fifth readout: [%d] %d %d \n", q, xxxxx[0], yyyyy[0]);
 
       if (n != 0) {
-        DEBUG_PRINTF("Touched: %d %d \n", x[0], y[0]);
+
+
+        display.frontlight(true);
+        display.setFrontlight(10);
 
         uint16_t tx = x[0];
         uint16_t ty = y[0];
